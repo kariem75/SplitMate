@@ -1,0 +1,6 @@
+{
+  "name": "SplitMate — Student Community Bill Splitting System",
+  "description": "Interactive UI suite covering all 11 use cases from the SplitMate Software Requirements Specification (SRS).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
