@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper: check authenticated user's role from users/{uid}
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // All writes go through the Express server (Firebase Admin SDK),
+    // enforcing business rules (NFR-SAFE-01, NFR-SAFE-02, SR-7, Section 5.5).
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow write: if false;
+    }
+
+    match /groups/{groupId} {
+      allow read: if isSignedIn() && (request.auth.uid in resource.data.memberIds);
+      allow write: if false;
+    }
+
+    match /bills/{billId} {
+      allow read: if isSignedIn() && !isAdmin();
+      allow write: if false;
+    }
+
+    match /debts/{debtId} {
+      allow read: if isSignedIn() && !isAdmin()
+        && (resource.data.debtorId == request.auth.uid || resource.data.payerId == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /notifications/{notifId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /activityLogs/{logId} {
+      allow read: if isSignedIn() && !isAdmin();
+      allow write: if false;
+    }
+  }
+}

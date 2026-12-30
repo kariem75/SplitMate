@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "SplitMate",
+    "slug": "splitmate",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "splitmate",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.splitmate.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "SplitMate uses your camera to scan paper receipts for bill splitting.",
+        "NSPhotoLibraryUsageDescription": "SplitMate accesses your photo library so you can upload receipt images and bank transfer proofs."
+      }
+    },
+    "android": {
+      "package": "com.splitmate.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow SplitMate to access your camera to scan bills."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow SplitMate to upload receipt and transaction proof images."
+        }
+      ],
+      "expo-notifications",
+      "expo-web-browser"
+    ]
+  }
+}

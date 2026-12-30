@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidReceiptImage() {
+      return request.resource != null
+        && request.resource.size <= 5 * 1024 * 1024
+        && (request.resource.contentType == 'image/jpeg'
+            || request.resource.contentType == 'image/png');
+    }
+
+    // UC06: Scanned bill receipts (JPEG/PNG <= 5 MB, OTH-DB-01)
+    match /receipts/{ownerId}/{fileName} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && request.auth.uid == ownerId && isValidReceiptImage();
+      allow delete: if false; // Preserve audit trail (OTH-OPR-01)
+    }
+
+    // UC08 / UC07: Transaction proofs (JPEG/PNG <= 5 MB, NFR-SAFE-02)
+    match /proofs/{ownerId}/{fileName} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && request.auth.uid == ownerId && isValidReceiptImage();
+      allow delete: if false; // Approved proofs cannot be deleted by clients (NFR-SAFE-02)
+    }
+  }
+}
