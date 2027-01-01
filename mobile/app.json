@@ -18,7 +18,8 @@
       "package": "com.splitmate.app",
       "permissions": [
         "android.permission.CAMERA",
-        "android.permission.READ_MEDIA_IMAGES"
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "plugins": [
@@ -36,6 +37,12 @@
       ],
       "expo-notifications",
       "expo-web-browser"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "511fc6a5-5828-4592-98eb-d15582140621"
+      }
+    },
+    "owner": "k1r4_627"
   }
 }
